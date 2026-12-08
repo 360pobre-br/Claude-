@@ -1,0 +1,30 @@
+name: build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  teste-e-capturas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test e2e shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capturas-720p
+          path: build/shots/*.bmp
+
+  xex:
+    # So roda manualmente, num PC Windows SEU com o XDK, registrado como runner "xdk360".
+    # Use apenas com repositorio privado.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, windows, xdk360]
+    steps:
+      - uses: actions/checkout@v4
+      - run: xdk\build_xdk.bat
+        shell: cmd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: claude360-xex
+          path: |
+            build/xdk/default.xex
+            build/xdk/config.txt
