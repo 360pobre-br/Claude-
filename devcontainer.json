@@ -1,0 +1,5 @@
+{
+  "name": "Claude 360",
+  "image": "mcr.microsoft.com/devcontainers/cpp:ubuntu",
+  "postCreateCommand": "make test shots"
+}
